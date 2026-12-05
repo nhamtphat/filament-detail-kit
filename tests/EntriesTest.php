@@ -2,6 +2,7 @@
 
 namespace Nhamtphat\FilamentDetailKit\Tests;
 
+use Nhamtphat\FilamentDetailKit\Infolists\Components\CalloutEntry;
 use Nhamtphat\FilamentDetailKit\Infolists\Components\LedgerEntry;
 use Nhamtphat\FilamentDetailKit\Infolists\Components\StatsEntry;
 use Nhamtphat\FilamentDetailKit\Infolists\Components\TimelineEntry;
@@ -36,5 +37,14 @@ class EntriesTest extends TestCase
 
         $this->assertSame([['text' => 'Tạo booking']], $entry->getItems());
         $this->assertTrue($entry->isCollapsible());
+    }
+
+    public function test_callout_tone_and_caption(): void
+    {
+        $entry = CalloutEntry::make('reason')->tone('danger')->caption(fn (): string => 'An · 10:00');
+
+        $this->assertSame('danger', $entry->getTone());
+        $this->assertSame('An · 10:00', $entry->getCaption());
+        $this->assertNull(CalloutEntry::make('reason')->getCaption());
     }
 }

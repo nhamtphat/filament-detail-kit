@@ -106,7 +106,8 @@ StatsEntry::make('summary')->stats(fn (Booking $record): array => [
     ['label' => 'Còn phải thu', 'value' => Str::money($record->remaining), 'tone' => 'primary'],
 ]),
 CalloutEntry::make('internal_note')->label('Ghi chú nội bộ')
-    ->tone(fn (?string $state): ?string => filled($state) ? 'danger' : null),
+    ->tone(fn (?string $state): ?string => filled($state) ? 'danger' : null)
+    ->caption(fn (Booking $record): ?string => $record->noted_at?->format('H:i d/m')),
 LedgerEntry::make('payment')->label('Thanh toán')->icon('heroicon-o-banknotes')
     ->rows(fn (Booking $record): array => [
         ['label' => 'Tiền phòng', 'amount' => Str::money($record->subtotal)],
@@ -128,4 +129,5 @@ Each entry draws its own card: put them in a `Grid`, not inside a `Section`.
 
 - Filament injects every public method of an entry into its view as a Blade variable (`$stats`, `$getStats`, ...):
   locals in custom entry views must not share those names.
+- Filament's `Component` already uses `$meta` / `meta()`, which is why `CalloutEntry` calls its muted line `caption()`.
 - The theme must `@source` the package views, or the Tailwind classes they use are missing.
