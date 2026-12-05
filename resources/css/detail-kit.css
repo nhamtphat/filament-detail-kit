@@ -1,0 +1,31 @@
+/*
+ * filament-detail-kit: modals as bottom sheets on phones.
+ * Add the class to an action's modal window:
+ *     ->extraModalWindowAttributes(['class' => 'fi-detail-sheet'], merge: true)
+ */
+@media (max-width: 39.99rem) {
+    /* Filament centres the window in rows 1fr auto 1fr; collapse the last row to pin it to the bottom. */
+    .fi-modal-window-ctn:has(> .fi-detail-sheet) {
+        grid-template-rows: 1fr auto 0;
+        padding: 0;
+    }
+
+    .fi-modal-window.fi-detail-sheet {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        max-height: 92dvh;
+        overflow-y: auto;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .fi-detail-sheet .fi-modal-footer-actions > * {
+        flex: 1 1 0;
+    }
+
+    .fi-detail-sheet .fi-modal-footer-actions .fi-btn {
+        width: 100%;
+    }
+}

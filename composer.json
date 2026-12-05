@@ -1,0 +1,48 @@
+{
+    "name": "nhamtphat/filament-detail-kit",
+    "description": "Detail-page building blocks for Filament: summary with a sticky phone action bar, stat strip, cards, notes, ledger with a closing balance, activity timeline, bottom-sheet modals. Blade components plus infolist entries that render through them.",
+    "keywords": ["filament", "laravel", "infolist", "detail", "mobile", "blade-components"],
+    "homepage": "https://github.com/nhamtphat/filament-detail-kit",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Phat Nham",
+            "email": "jarvis.nham@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "filament/infolists": "^5.0",
+        "filament/support": "^5.0",
+        "spatie/laravel-package-tools": "^1.15"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nhamtphat\\FilamentDetailKit\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nhamtphat\\FilamentDetailKit\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Nhamtphat\\FilamentDetailKit\\FilamentDetailKitServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
