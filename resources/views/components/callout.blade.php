@@ -1,8 +1,8 @@
 {{--
     A labelled note with an optional action on the right. Empty → muted "—".
-    tone="danger": tinted box and bold red text, for notes staff must not miss.
+    tone="danger": tinted box and bold red text, for notes staff must not miss. meta: a muted line under the text (who · when).
 --}}
-@props(['label', 'tone' => null, 'actions' => null])
+@props(['label', 'tone' => null, 'meta' => null, 'actions' => null])
 
 @php($empty = ! $slot->hasActualContent())
 
@@ -19,6 +19,9 @@
             'font-semibold text-danger-600 dark:text-danger-400' => ! $empty && $tone === 'danger',
             'text-gray-950 dark:text-white' => ! $empty && $tone !== 'danger',
         ])>@if ($empty)—@else{{ $slot }}@endif</span>
+        @if (filled($meta))
+            <span class="text-xs text-gray-500 dark:text-gray-400">{{ $meta }}</span>
+        @endif
     </div>
     {{ $actions }}
 </div>

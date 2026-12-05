@@ -80,13 +80,13 @@ In the panel theme (`resources/css/filament/<panel>/theme.css`), then `npm run b
 | `page` | `sticky-actions` (room for the pinned bar on phones) |
 | `summary` | `eyebrow`, `heading`, `badge`, `badge-color`, `sticky` (bar pinned to the bottom on phones; wrap an action in `.shrink-0` to keep its size), `fill` (all actions but the last share the width); slot `actions`; default slot under a divider |
 | `stats` / `stat` | `label`, `tone` (`primary` \| `success` \| `danger`: the headline figure) |
-| `callout` | `label`, `tone` (`danger`: tinted, bold); slot `actions`; empty → `—` |
+| `callout` | `label`, `tone` (`danger`: tinted, bold), `meta` (muted line under the text); slot `actions`; empty → `—` |
 | `card` | `heading`, `icon`, `collapsible`, `collapse-label`; slot `actions` |
 | `fields` / `field` | `label`; empty → `—` |
 | `ledger` / `ledger.row` | `label`, `hint`, `amount`, `total` |
 | `ledger.group` | `label`, `hint`, `amount`, `open`; slot = `ledger.sub-row`s (folds only if there are any) |
 | `ledger.sub-row` | `amount`, `status`, `tone`; other attributes go on the button (`wire:click`, `wire:key`) |
-| `ledger.footer` | `label`, `tone` (`primary` \| `success` \| `danger`) |
+| `ledger.footer` | `label`, `tone` (`primary` \| `success` \| `danger` \| `gray`) |
 | `timeline` / `timeline.item` | `meta`, `tone` (`success` \| `primary` \| `danger` \| `warning` \| `gray`) |
 | `columns` | slots `main` (3/5) and `aside` (2/5) from `lg` |
 

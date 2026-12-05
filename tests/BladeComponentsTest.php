@@ -79,4 +79,14 @@ class BladeComponentsTest extends TestCase
 
         $this->blade('<x-detail::card>body</x-detail::card>')->assertDontSee('<header', false);
     }
+
+    public function test_callout_meta_and_gray_footer(): void
+    {
+        $this->blade('<x-detail::callout label="Lý do huỷ" tone="danger" meta="Khách · 10:00 05/12">Đổi ý</x-detail::callout>')
+            ->assertSee(['Đổi ý', 'Khách · 10:00 05/12']);
+
+        $this->blade('<x-detail::ledger.footer label="Đã huỷ" tone="gray">—</x-detail::ledger.footer>')
+            ->assertSee('text-gray-500', false)
+            ->assertDontSee('bg-primary-50', false);
+    }
 }
